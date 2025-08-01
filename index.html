@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance Scanner - Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📱 QR Attendance Scanner</h1>
+            <p>Sistem Absensi Berbasis QR Code</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Scanner Section -->
+            <div class="scanner-section">
+                <div class="scanner-container">
+                    <div id="qr-reader" class="qr-reader"></div>
+                    <div id="scanner-status" class="scanner-status">
+                        <p>Klik tombol di bawah untuk memulai scanning</p>
+                    </div>
+                </div>
+                
+                <div class="scanner-controls">
+                    <button id="start-scanner" class="btn btn-primary">
+                        🎥 Mulai Scanner
+                    </button>
+                    <button id="stop-scanner" class="btn btn-secondary" style="display: none;">
+                        ⏹️ Stop Scanner
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h2>📊 Hasil Scan Terakhir</h2>
+                <div id="scan-result" class="scan-result">
+                    <p class="no-data">Belum ada data scan</p>
+                </div>
+            </div>
+
+            <!-- Attendance Log -->
+            <div class="attendance-log">
+                <h2>📝 Log Absensi Hari Ini</h2>
+                <div class="log-header">
+                    <span id="current-date"></span>
+                    <button id="export-data" class="btn btn-export">📤 Export Data</button>
+                </div>
+                <div id="attendance-list" class="attendance-list">
+                    <p class="no-data">Belum ada absensi hari ini</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content success">
+                <span class="close">&times;</span>
+                <div class="modal-icon">✅</div>
+                <h3>Absensi Berhasil!</h3>
+                <p id="success-message"></p>
+            </div>
+        </div>
+
+        <!-- Error Modal -->
+        <div id="error-modal" class="modal">
+            <div class="modal-content error">
+                <span class="close">&times;</span>
+                <div class="modal-icon">❌</div>
+                <h3>Absensi Gagal!</h3>
+                <p id="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
